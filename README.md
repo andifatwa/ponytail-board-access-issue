@@ -13,3 +13,16 @@ The ponytail band's **Board** button shows the toast `ponytail band: could not o
 
 - Untested. The test suite was not run, and the file was not type-checked.
 - Only this one file is included. The rest of the plugin is upstream code and is not copied here.
+
+## Tests
+
+`tests/band-board-fallback.test.tsx` covers the Board button:
+
+- The browser exits with an error: the toast gives the saved board path and the reason.
+- The browser cannot start: the toast gives the saved board path and the error.
+- The browser opens: no toast.
+- The board cannot be written: the toast gives the error, not a fixed message.
+
+This file imports the `claude-code/testing` harness and the plugin's `hooks/band` code, so it runs inside the full plugin, not in this repo alone. Put it in the plugin's `tests/` folder and run `claude plugin test <plugin folder>`.
+
+Result: the three failure-path tests fail on the original code and pass with the change. The happy-path test passes on both.
